@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Datacenter File Server</title>
+    <style>
+        :root { --purple: #4B0082; --gold: #FFD700; --black: #000000; --white: #FFFFFF; --gray: #808080; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--white); color: var(--black); margin: 0; padding: 20px; }
+        header { background: var(--purple); color: var(--gold); padding: 20px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+        .card { border: 1px solid var(--gray); padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th { background: var(--purple); color: var(--white); padding: 10px; text-align: left; }
+        td { border-bottom: 1px solid var(--gray); padding: 10px; }
+        .btn { background: var(--gold); color: var(--black); border: none; padding: 8px 12px; cursor: pointer; font-weight: bold; border-radius: 4px; }
+        .btn-del { background: #ff4444; color: white; margin-left: 5px; }
+        #status { font-weight: bold; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <header><h1>Datacenter File Explorer</h1></header>
+    <div class="card">
+        <h3>Subir Archivo</h3>
+        <input type="file" id="fileInput">
+        <input type="text" id="descInput" placeholder="Descripción del archivo">
+        <button class="btn" onclick="upload()">Subir a Servidor</button>
+        <div id="status"></div>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre Sistema</th>
+                <th>Nombre Original</th>
+                <th>Tamaño</th>
+                <th>Tipo</th>
+                <th>Fecha</th>
+                <th>Descripción</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="fileList"></tbody>
+    </table>
+
+    <script>
+        async function loadFiles() {
+            const res = await fetch('http://localhost:5000/api/files');
+            const files = await res.json();
+            document.getElementById('fileList').innerHTML = files.map(f => `
+                <tr>
+                    <td>${f[0]}</td>
+                    <td style="font-size:0.7rem">${f[1]}</td>
+                    <td>${f[2]}</td>
+                    <td>${(f[3]/1024).toFixed(2)} KB</td>
+                    <td>${f[4]}</td>
+                    <td>${new Date(f[5]).toLocaleString()}</td>
+                    <td>${f[6]}</td>
+                    <td>
+                        <button class="btn" onclick="downloadFile(${f[0]})">⬇️</button>
+                        <button class="btn btn-del" onclick="deleteFile(${f[0]})">🗑️</button>
+                    </td>
+                </tr>`).join('');
+        }
+
+        async function upload() {
+            const status = document.getElementById('status');
+            const file = document.getElementById('fileInput').files[0];
+            if(!file) return alert("Selecciona un archivo");
+            
+            status.innerText = "Subiendo...";
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('description', document.getElementById('descInput').value);
+
+            const res = await fetch('http://localhost:5000/api/upload', { method: 'POST', body: formData });
+            if(res.ok) {
+                status.innerText = "¡Éxito!";
+                loadFiles();
+            } else {
+                status.innerText = "Error en la subida";
+            }
+        }
+
+        function downloadFile(id) { window.location.href = `http://localhost:5000/api/download/${id}`; }
+
+        async function deleteFile(id) {
+            if(confirm('¿Borrar archivo?')) {
+                await fetch(`http://localhost:5000/api/files/${id}`, { method: 'DELETE' });
+                loadFiles();
+            }
+        }
+        loadFiles();
+    </script>
+</body>
+</html>

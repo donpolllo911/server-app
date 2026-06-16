@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<reporte_academico>
+  <bloque id="1776585118951" tipo="header" orden="1">
+    <encabezado>
+      <nombre>Eli Alejandro Ortiz Ginez</nombre>
+      <grupo>Datos A</grupo>
+      <materia>Data Centers</materia>
+      <profesor>Jorge Javier Pedrozo Romero</profesor>
+      <institucion>Universidad Politécnica de Yucatán</institucion>
+      <cuatrimestre>4</cuatrimestre>
+      <fecha>2026-04-24</fecha>
+    </encabezado>
+  </bloque>
+
+  <bloque id="1776585120598" tipo="title" orden="2">
+    <titulo>Practice 3.3 — MAC Process Documentation</titulo>
+  </bloque>
+
+  <bloque id="1776645103500" tipo="subtitle" orden="3">
+    <subtitulo nivel="h2" italica="false" linea="true">MAC-001: Move Process</subtitulo>
+  </bloque>
+  <bloque id="1776645104166" tipo="text" orden="4">
+    <parrafo>Request ID: MAC-001 | Type: MOVE | Date: 2018-06-15</parrafo>
+    <parrafo>Requested by: Senior Cloud Architect | Approved by: Change Advisory Board</parrafo>
+    <parrafo>Affected resource: Core Banking Database (Physical SQL Server)</parrafo>
+    <parrafo>Current state: Running on an on-premise physical server in the Richmond Data Center.</parrafo>
+    <parrafo>Desired state: Migrated to an AWS EC2 instance (r5.xlarge) in Northern Virginia (us-east-1).</parrafo>
+    <parrafo>Business justification: Part of Capital One’s strategy to exit physical data centers and improve availability.</parrafo>
+    <parrafo>Risk assessment: 1. Potential data corruption during migration. 2. Extended downtime if DNS fails.</parrafo>
+    <parrafo>Rollback plan: If the cloud database is unreachable after 15 minutes, redirect DNS to the local Richmond server.</parrafo>
+    <parrafo>Implementation steps: 1. Backup database. 2. Sync data via AWS DataSync. 3. Validate integrity. 4. Cut over DNS.</parrafo>
+    <parrafo>Responsible team: Cloud Migration Team | Estimated downtime: 1 hour | Status: Approved</parrafo>
+  </bloque>
+
+  <bloque id="1776645203500" tipo="subtitle" orden="5">
+    <subtitulo nivel="h2" italica="false" linea="true">MAC-002: Add Process</subtitulo>
+  </bloque>
+  <bloque id="1776645204166" tipo="text" orden="6">
+    <parrafo>Request ID: MAC-002 | Type: ADD | Date: 2019-02-10</parrafo>
+    <parrafo>Requested by: Storage Administrator | Approved by: VP of Infrastructure</parrafo>
+    <parrafo>Affected resource: S3 Intelligent-Tiering Bucket for Archival</parrafo>
+    <parrafo>Current state: Legacy physical tape backup system currently in use.</parrafo>
+    <parrafo>Desired state: Automated, encrypted S3 bucket for long-term data retention.</parrafo>
+    <parrafo>Business justification: Modernizing storage to eliminate physical maintenance and improve compliance auditing.</parrafo>
+    <parrafo>Risk assessment: 1. Incorrect bucket permission settings. 2. Unexpected API costs during massive upload.</parrafo>
+    <parrafo>Rollback plan: Retain the physical tapes in secure storage until the S3 migration is fully audited and verified.</parrafo>
+    <parrafo>Implementation steps: 1. Create S3 bucket. 2. Enable KMS encryption. 3. Configure lifecycle policies. 4. Start upload.</parrafo>
+    <parrafo>Responsible team: Storage Operations | Estimated downtime: 0 | Status: Completed</parrafo>
+  </bloque>
+
+  <bloque id="1776645303500" tipo="subtitle" orden="7">
+    <subtitulo nivel="h2" italica="false" linea="true">MAC-003: Change Process</subtitulo>
+  </bloque>
+  <bloque id="1776645304166" tipo="text" orden="8">
+    <parrafo>Request ID: MAC-003 | Type: CHANGE | Date: 2020-03-05</parrafo>
+    <parrafo>Requested by: Security Compliance Officer | Approved by: CISO Office</parrafo>
+    <parrafo>Affected resource: Production Web Server Security Groups</parrafo>
+    <parrafo>Current state: SSH port 22 is open to the public internet (0.0.0.0/0).</parrafo>
+    <parrafo>Desired state: SSH port restricted to the Bank's Corporate VPN IP range only.</parrafo>
+    <parrafo>Business justification: Remediation of a critical vulnerability identified during a compliance audit.</parrafo>
+    <parrafo>Risk assessment: 1. Legitimate admin lockout. 2. Disruption of automated management scripts.</parrafo>
+    <parrafo>Rollback plan: Keep the previous Security Group rule ID; if admins lose access, revert to the old CIDR block.</parrafo>
+    <parrafo>Implementation steps: 1. Verify VPN IPs. 2. Update Security Group rules. 3. Test admin connectivity. 4. Final sign-off.</parrafo>
+    <parrafo>Responsible team: Cybersecurity Team | Estimated downtime: 0 | Status: In Progress</parrafo>
+  </bloque>
+
+  <bloque id="1776645403500" tipo="subtitle" orden="9">
+    <subtitulo nivel="h2" italica="false" linea="true">Reflection Questions</subtitulo>
+  </bloque>
+  <bloque id="1776645404166" tipo="text" orden="10">
+    <parrafo>Q1: MAC-001 is the highest risk because it involves live data migration. To mitigate this, we use a mandatory rollback plan and pre-migration backups.</parrafo>
+    <parrafo>Q2: Without documentation, a large-scale migration would face "technical debt" and chaos. Formal records ensure every change is traceable and approved.</parrafo>
+    <parrafo>Q3: MAC-003 connects to Unit 3 security by applying the "Least Privilege" principle. This ensures the data center stays compliant with banking regulations.</parrafo>
+    <parrafo>Q4: A rollback plan is critical in banking because downtime ruins trust and costs millions. It acts as an insurance policy for business continuity.</parrafo>
+    <parrafo>Q5: MAC processes are like a data center's "recipe book." They ensure every change is intentional, safe, and organized for efficient administration.</parrafo>
+  </bloque>
+</reporte_academico>

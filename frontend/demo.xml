@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<reporte_academico>
+  <bloque id="1770030659435" tipo="title" orden="1">
+    <titulo>Deep Dive: Data Center Infrastructure Standards &amp; Regulatory Compliance</titulo>
+  </bloque>
+  <bloque id="1770008407463" tipo="header" orden="2">
+    <encabezado>
+      <nombre>Diego Alberto Juárez Méndez</nombre>
+      <grupo>4°A</grupo>
+      <materia>Data Centers</materia>
+      <profesor>Jorge Javier Pedrozo Romero</profesor>
+      <institucion>Universidad Politécnica de Yucatán</institucion>
+      <cuatrimestre>Fourth</cuatrimestre>
+      <fecha>2026-02-02</fecha>
+    </encabezado>
+  </bloque>
+  <bloque id="1770008542875" tipo="header" orden="3">
+    <encabezado>
+      <nombre>Angel Enrique Pool Uicab</nombre>
+      <grupo>4°A</grupo>
+      <materia>Data Centers</materia>
+      <profesor>Jorge Javier Pedrozo Romero</profesor>
+      <institucion>Universidad Politécnica de Yucatán</institucion>
+      <cuatrimestre>Fourth</cuatrimestre>
+      <fecha>2026-02-02</fecha>
+    </encabezado>
+  </bloque>
+  <bloque id="1770008552642" tipo="header" orden="4">
+    <encabezado>
+      <nombre>Eli Alejandro Ortiz Ginez</nombre>
+      <grupo>4°A</grupo>
+      <materia>Data Centers</materia>
+      <profesor>Jorge Javier Pedrozo Romero</profesor>
+      <institucion>Universidad Politécnica de Yucatán</institucion>
+      <cuatrimestre>Fourth</cuatrimestre>
+      <fecha>2026-02-02</fecha>
+    </encabezado>
+  </bloque>
+  <bloque id="1770009626246" tipo="header" orden="5">
+    <encabezado>
+      <nombre>Jonathan Joel Avilés Casanova</nombre>
+      <grupo>4°A</grupo>
+      <materia>Data Centers</materia>
+      <profesor>Jorge Javier Pedrozo Romero</profesor>
+      <institucion>Universidad Politécnica de Yucatán</institucion>
+      <cuatrimestre>Fourth</cuatrimestre>
+      <fecha>2026-02-02</fecha>
+    </encabezado>
+  </bloque>
+
+  <bloque id="1770045082375" tipo="title" orden="6">
+    <titulo>Executive Summary</titulo>
+  </bloque>
+  <bloque id="1770045120284" tipo="text" orden="7">
+    <parrafo>This report synthesizes the technical requirements of ANSI/TIA-942-B/C, Uptime Institute Tiers, and ISO/IEC 22237, alongside Mexican regulations like NMX-489 and NOM-001. It focuses on achieving maximum uptime (99.995%) through fault-tolerant design, high-density cooling for AI clusters, and strict data protection compliance under LFPDPPP.</parrafo>
+  </bloque>
+
+  <bloque id="1770045185376" tipo="title" orden="8">
+    <titulo>International Standards Analysis</titulo>
+  </bloque>
+  <bloque id="1770052194771" tipo="subtitle" orden="9">
+    <subtitulo nivel="h2" italica="false" linea="true">ANSI/TIA-942-C (2024)</subtitulo>
+  </bloque>
+  <bloque id="1770059984434" tipo="text" orden="10">
+    <parrafo>TIA-942-C provides a comprehensive framework for telecommunications infrastructure. The 2024 update introduces support for ultra-high-density racks (80kW+) and 400G/800G connectivity, essential for modern AI workloads. It utilizes a Rating system (1-4) where Rating 4 mandates independent, diverse pathways for all critical systems to mitigate single points of failure.</parrafo>
+  </bloque>
+
+  <bloque id="1770065435478" tipo="subtitle" orden="11">
+    <subtitulo nivel="h3" italica="false" linea="true">CRITICAL POWER INFRASTRUCTURE</subtitulo>
+  </bloque>
+  <bloque id="1770068216911" tipo="text" orden="12">
+    <parrafo>For high-availability (Rating 4 / Tier IV), the power distribution must be 2(N+1) or "System+System". This requires two active, independent paths with no common failure points. Per NOM-001-SEDE-2012, all electrical installations must undergo rigorous safety certification to operate in Mexico. UPS systems must provide concurrent maintainability, allowing one path to be serviced while the other carries the full critical load.</parrafo>
+  </bloque>
+
+  <bloque id="1770068420382" tipo="subtitle" orden="13">
+    <subtitulo nivel="h3" italica="false" linea="true">THERMAL MANAGEMENT &amp; EFFICIENCY</subtitulo>
+  </bloque>
+  <bloque id="1770068634698" tipo="text" orden="14">
+    <parrafo>Adherence to ASHRAE TC 9.9 thermal guidelines (Class A1-A4) is mandatory for ensuring equipment longevity. High-density environments (>25kW/rack) require liquid cooling (DLC) or rear-door heat exchangers (RDHx). NMX-J-C-I-489-2014 sets the local standard for Power Usage Effectiveness (PUE) monitoring, pushing for sustainable energy consumption in high-performance Mexican data centers.</parrafo>
+  </bloque>
+
+  <bloque id="1770068896700" tipo="subtitle" orden="15">
+    <subtitulo nivel="h3" italica="false" linea="true">IT INFRASTRUCTURE &amp; FACILITY SPACE</subtitulo>
+  </bloque>
+  <bloque id="1770069206322" tipo="text" orden="16">
+    <parrafo>Structured cabling must utilize OM5 fiber for high-speed short reach and Category 6A/8 for copper deployments. Space requirements include a minimum ceiling height of 2.6 meters to facilitate hot/cold aisle containment and a floor load capacity of at least 1,200 kg/m2 to support modern high-density hardware.</parrafo>
+  </bloque>
+
+  <bloque id="1770070920502" tipo="title" orden="17">
+    <titulo>Final Conclusion</titulo>
+  </bloque>
+  <bloque id="1770071003687" tipo="text" orden="18">
+    <parrafo>The integration of international benchmarks (TIA/Uptime) with local regulations ensures operational resilience and legal safety. In the evolving landscape of 2026, compliance with updated LFPDPPP mandates that infrastructure must not only be redundant but also physically secure to protect personal data across all treatment phases.</parrafo>
+  </bloque>
+
+  <bloque id="1770070946624" tipo="title" orden="19">
+    <titulo>References</titulo>
+  </bloque>
+  <bloque id="1770070956500" tipo="ref" orden="20">
+    <referencia tipo="web">
+      <autor>Telecommunications Industry Association</autor>
+      <titulo>ANSI/TIA-942-C Telecommunications Infrastructure Standard</titulo>
+      <fuente>TIA Online</fuente>
+      <anio>2024</anio>
+      <url>https://tiaonline.org/</url>
+    </referencia>
+  </bloque>
+
+  <bloque id="1770093173490" tipo="ai" orden="21">
+    <declaracion_ia uso="yes">
+      <nombre_estudiante>Equipo Los CuchiCuchis</nombre_estudiante>
+      <herramienta_ia>Gemini 1.5 Flash</herramienta_ia>
+      <fecha>2026-02-02</fecha>
+      <proposito>Technical data synthesis and XML schema compliance.</proposito>
+      <prompt><![CDATA[Format the research data into the academic XML structure with professional C1 English technical content.]]></prompt>
+      <archivos_adjuntos>rep7.pdf, Standards IT Infrastructure & Space.pdf, reporte_academico.xml</archivos_adjuntos>
+      <respuesta_cruda><![CDATA[XML generated with integrated technical requirements and academic tone.]]></respuesta_cruda>
+    </declaracion_ia>
+  </bloque>
+</reporte_academico>
